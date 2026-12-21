@@ -1,0 +1,75 @@
+# Animation Builder: run everything with
+#   docker compose run --rm models-sync     (first time, or after adding models)
+#   docker compose up -d --build
+# then open http://localhost:8787
+name: animation-builder
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  engine:
+    <<: *gpu
+    build:
+      context: docker/engine
+    image: animation-builder-engine:comfyui-0.45.0-cu130
+    restart: unless-stopped
+    volumes:
+      # Models sit on Docker's own Linux disk. ComfyUI's fast loader (comfy-aimdo)
+      # can't read files bind-mounted from Windows (9p), and the Linux disk is much faster.
+      - models:/comfy/models
+      - comfy-output:/comfy/output
+      - comfy-input:/comfy/input
+    ports:
+      - "127.0.0.1:8188:8188"   # local only; handy for debugging workflows
+
+  app:
+    <<: *gpu   # GPU access lets the app read live GPU stats (NVML)
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    image: animation-builder-app:0.1.0
+    restart: unless-stopped
+    depends_on:
+      - engine
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      # Your videos and references stay on Windows, outside the containers.
+      - ${USERPROFILE:-./data}/AnimationBuilder/library:/data/library
+      - comfy-output:/data/comfy-output
+      - models:/data/comfy/models:ro
+
+  # One-shot helper: copies model files from the Windows folder into the models volume.
+  # Only copies files that are missing or a different size, so re-running is cheap.
+  models-sync:
+    image: animation-builder-engine:comfyui-0.45.0-cu130
+    profiles: ["tools"]
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        cd /src
+        find . -type f ! -name 'put_*_here' | while read -r f; do
+          d="/dst/$$f"
+          if [ ! -f "$$d" ] || [ "$$(stat -c %s "$$f")" != "$$(stat -c %s "$$d")" ]; then
+            mkdir -p "$$(dirname "$$d")"
+            echo "copying $$f"
+            cp "$$f" "$$d.part" && mv "$$d.part" "$$d"
+          fi
+        done
+        echo "models in volume:"; du -sh /dst
+    volumes:
+      - ./engine/ComfyUI_windows_portable/ComfyUI/models:/src:ro
+      - models:/dst
+
+volumes:
+  models:
+  comfy-output:
+  comfy-input:

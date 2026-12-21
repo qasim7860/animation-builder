@@ -1,0 +1,66 @@
+{
+  "id": "wan22-5b-q4",
+  "kind": "video",
+  "name": "Wan 2.2 5B",
+  "tagline": "Native 720p, text or picture to video",
+  "tasks": ["t2v", "i2v"],
+  "has_audio": false,
+  "license": "Apache-2.0",
+  "requirements": { "min_vram_gb": 7.5, "min_ram_gb": 11 },
+  "fps": 24,
+  "shapes": { "wide": [1280, 704], "tall": [704, 1280] },
+  "looks": {
+    "fast": {
+      "label": "Fast draft", "frames": 49, "steps": 4, "cfg": 1.0, "est_minutes": 1.5,
+      "overrides": { "unet": "Wan2_2-TI2V-5B-Turbo-Q4_K_M.gguf", "sampler": "uni_pc", "scheduler": "simple", "shift": 8,
+                     "decoder": "lighttaew2_2_v2.safetensors" }
+    },
+    "sketch": { "label": "Quick sketch", "frames": 49, "steps": 15, "est_minutes": 5 },
+    "great": { "label": "Looks great", "frames": 73, "steps": 20, "est_minutes": 9 },
+    "magic": { "label": "Movie magic", "frames": 121, "steps": 25, "est_minutes": 19 }
+  },
+  "defaults": {
+    "cfg": 5.0,
+    "negative": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+  },
+  "workflow": "wan22_5b.api.json",
+  "bindings": {
+    "prompt": ["6", "text"],
+    "negative": ["7", "text"],
+    "width": ["55", "width"],
+    "height": ["55", "height"],
+    "frames": ["55", "length"],
+    "seed": ["3", "seed"],
+    "steps": ["3", "steps"],
+    "cfg": ["3", "cfg"],
+    "fps": ["57", "fps"],
+    "unet": ["37", "unet_name"],
+    "sampler": ["3", "sampler_name"],
+    "scheduler": ["3", "scheduler"],
+    "shift": ["48", "shift"]
+  },
+  "start_image": {
+    "node_id": "56",
+    "node": { "class_type": "LoadImage", "inputs": { "image": "" } },
+    "field": "image",
+    "link_to": ["55", "start_image"]
+  },
+  "decoder": {
+    "loader_id": "40",
+    "loader": { "class_type": "VAELoader", "inputs": { "vae_name": "" } },
+    "field": "vae_name",
+    "decode_id": "8",
+    "decode": { "class_type": "VAEDecode", "inputs": { "samples": ["3", 0], "vae": ["40", 0] } }
+  },
+  "sampler_node": "3",
+  "files": [
+    { "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF", "file": "Wan2.2-TI2V-5B-Q4_K_M.gguf", "dest": "models/unet/Wan2.2-TI2V-5B-Q4_K_M.gguf" },
+    { "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged", "file": "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors", "dest": "models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors" },
+    { "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged", "file": "split_files/vae/wan2.2_vae.safetensors", "dest": "models/vae/wan2.2_vae.safetensors" },
+    { "repo": "hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF", "file": "Wan2_2-TI2V-5B-Turbo-Q4_K_M.gguf", "dest": "models/unet/Wan2_2-TI2V-5B-Turbo-Q4_K_M.gguf",
+      "sha256": "13b3bee8fcafd9f9a3778ed1a0ca973f4a7d152094ea305f8384b0abd7e1ad51", "look": "fast" },
+    { "repo": "lightx2v/Autoencoders", "file": "lighttaew2_2_v2.safetensors", "dest": "models/vae/lighttaew2_2_v2.safetensors",
+      "sha256": "8a85b34fcf31c639c8f9d66dc09ce5d63ead7c57910f54bc4089549306aa8c32", "look": "fast" }
+  ],
+  "custom_nodes": ["https://github.com/city96/ComfyUI-GGUF"]
+}

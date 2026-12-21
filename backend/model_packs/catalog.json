@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ltx23-distilled",
+    "kind": "video",
+    "name": "LTX-2.3 Distilled",
+    "tagline": "Up to 720p, makes video and sound together",
+    "has_audio": true,
+    "requirements": { "min_vram_gb": 8, "min_ram_gb": 30 },
+    "note": "Community reports say it runs on 8 GB with 32 GB of RAM. Not tested on this laptop yet."
+  },
+  {
+    "id": "wan22-14b-lightning",
+    "kind": "video",
+    "name": "Wan 2.2 14B · 4-step",
+    "tagline": "480p, then upscale to 720p. Best motion",
+    "has_audio": false,
+    "requirements": { "min_vram_gb": 8, "min_ram_gb": 30 },
+    "note": "Offloads about 11 GB into system RAM while rendering."
+  },
+  {
+    "id": "hunyuan15",
+    "kind": "video",
+    "name": "HunyuanVideo 1.5",
+    "tagline": "720p, experimental on 8 GB",
+    "has_audio": false,
+    "requirements": { "min_vram_gb": 14, "min_ram_gb": 30 },
+    "note": "Official minimum is 14 GB of video memory."
+  }
+]

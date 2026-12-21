@@ -1,0 +1,27 @@
+{
+  "id": "mmaudio",
+  "kind": "sound",
+  "name": "MMAudio",
+  "tagline": "Adds matching sound to silent videos",
+  "license": "Check before commercial use",
+  "requirements": { "min_vram_gb": 6, "min_ram_gb": 8 },
+  "defaults": { "steps": 25, "cfg": 4.5, "negative": "distorted, noisy, low quality, clipping" },
+  "workflow": "mmaudio_sound.api.json",
+  "bindings": {
+    "video": ["1", "file"],
+    "duration": ["5", "duration"],
+    "prompt": ["5", "prompt"],
+    "negative": ["5", "negative_prompt"],
+    "seed": ["5", "seed"],
+    "steps": ["5", "steps"],
+    "cfg": ["5", "cfg"]
+  },
+  "sampler_node": "5",
+  "files": [
+    { "repo": "Kijai/MMAudio_safetensors", "file": "mmaudio_large_44k_v2_fp16.safetensors", "dest": "models/mmaudio/mmaudio_large_44k_v2_fp16.safetensors" },
+    { "repo": "Kijai/MMAudio_safetensors", "file": "mmaudio_vae_44k_fp16.safetensors", "dest": "models/mmaudio/mmaudio_vae_44k_fp16.safetensors" },
+    { "repo": "Kijai/MMAudio_safetensors", "file": "mmaudio_synchformer_fp16.safetensors", "dest": "models/mmaudio/mmaudio_synchformer_fp16.safetensors" },
+    { "repo": "Kijai/MMAudio_safetensors", "file": "apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors", "dest": "models/mmaudio/apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors" }
+  ],
+  "custom_nodes": ["https://github.com/kijai/ComfyUI-MMAudio"]
+}

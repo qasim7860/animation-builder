@@ -1,0 +1,9 @@
+/engine/
+/data/
+docker/engine/wheels/*/
+node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+*.log
+backend/tests/pixel.png
