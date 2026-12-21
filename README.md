@@ -4,6 +4,20 @@ A local video studio for this laptop. You type an idea, it renders a video on yo
 
 The design and reasoning are in [PLAN.md](PLAN.md).
 
+## Screenshots
+
+**Create**: type an idea, pick a look, and render.
+
+![Create page](docs/screenshots/create.png)
+
+**Library**: every video you've made, with or without sound.
+
+![Library page](docs/screenshots/library.png)
+
+**Laptop health**: live GPU memory, load and temperature.
+
+![Laptop health page](docs/screenshots/gpu.png)
+
 ## Run it (Docker)
 
 You need Docker Desktop with the WSL2 backend, and an NVIDIA driver 580 or newer (the engine uses PyTorch for CUDA 13, which turns on ComfyUI's optimized CUDA kernels). On a 570–579 driver, build the engine with `docker compose build --build-arg TORCH_VARIANT=cu128 engine` instead; it works, just slower.
